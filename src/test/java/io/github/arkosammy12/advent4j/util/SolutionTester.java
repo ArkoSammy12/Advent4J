@@ -16,58 +16,58 @@ import static org.junit.jupiter.api.Assumptions.*;
 public final class SolutionTester {
 
     private final Supplier<Solution> solutionSupplier;
-    private final SolutionPart solutionPart;
-    private final String sample;
-    private final long expectedSampleResult;
 
-    public SolutionTester(Supplier<Solution> solutionSupplier, SolutionPart solutionPart, String sample, long expectedSampleResult) {
+    public SolutionTester(Supplier<Solution> solutionSupplier) {
         this.solutionSupplier = solutionSupplier;
-        this.sample = sample;
-        this.solutionPart = solutionPart;
-        this.expectedSampleResult = expectedSampleResult;
     }
 
-    public void run() {
-        long actualSampleResult = switch (this.solutionPart) {
-            case FIRST -> this.solutionSupplier.get().runPart1(this.sample);
-            case SECOND -> this.solutionSupplier.get().runPart2(this.sample);
-        };
+    public void runPart1(String input, long expectedResult) {
+        Solution solution = this.solutionSupplier.get();
+        long actualResult = solution.runPart1(input);
+        assertEquals(expectedResult, actualResult, () -> "Expected '%d' for sample result of part 01 of solution '%s', but was '%d'".formatted(expectedResult, solution, actualResult));
+    }
 
-        assertEquals(this.expectedSampleResult, actualSampleResult, () -> "Expected '%d' for sample result of part %s of solution '%s', got '%d'".formatted(this.expectedSampleResult, this.solutionPart.getNumberString(), this.solutionSupplier.get(), actualSampleResult));
+    public void runPart2(String input, long expectedResult) {
+        Solution solution = this.solutionSupplier.get();
+        long actualResult = solution.runPart2(input);
+        assertEquals(expectedResult, actualResult, () -> "Expected '%d' for sample result of part 02 of solution '%s', but was '%d'".formatted(expectedResult, solution, actualResult));
+    }
 
-        URL inputDirectoryUrl = this.getClass().getClassLoader().getResource(getInputDirectoryForSolution(this.solutionSupplier.get()));
-        assumeFalse(inputDirectoryUrl == null, () -> "Could not find input directory for solution '%s'".formatted(this.solutionSupplier.get()));
+    public void runInput(SolutionPart solutionPart) {
+        Solution solution = this.solutionSupplier.get();
+        
+        URL inputDirectoryUrl = this.getClass().getClassLoader().getResource(getInputDirectoryForSolution(solution));
+        assumeFalse(inputDirectoryUrl == null, () -> "Could not find input directory for solution '%s'".formatted(solution));
 
         Path inputDirectoryPath;
         try {
             inputDirectoryPath = Paths.get(inputDirectoryUrl.toURI());
         } catch (URISyntaxException e) {
-            abort("Could not get input directory path for solution '%s': %s".formatted(this.solutionSupplier.get(), e));
+            abort("Could not get input directory path for solution '%s': %s".formatted(solution, e));
             return;
         }
 
-        assumeTrue(Files.exists(inputDirectoryPath), () -> "The input directory path %s for solution '%s' does not exist!".formatted(inputDirectoryPath, this.solutionSupplier.get()));
-        assumeTrue(Files.isDirectory(inputDirectoryPath), () -> "The input path %s for solution '%s' is not a directory!".formatted(inputDirectoryPath, this.solutionSupplier.get()));
+        assumeTrue(Files.exists(inputDirectoryPath), () -> "The input directory path %s for solution '%s' does not exist!".formatted(inputDirectoryPath, solution));
+        assumeTrue(Files.isDirectory(inputDirectoryPath), () -> "The input path %s for solution '%s' is not a directory!".formatted(inputDirectoryPath, solution));
 
-
-        Path partInputPath = inputDirectoryPath.resolve(this.solutionPart.getInputFileName());
-        assumeTrue(Files.exists(partInputPath), () -> "Could not find '%s' for solution '%s'!".formatted(this.solutionPart.getInputFileName(), this.solutionSupplier.get()));
-        assumeTrue(Files.isRegularFile(partInputPath), () -> "The '%s' for solution '%s' is not a regular file!".formatted(this.solutionPart.getInputFileName(), this.solutionSupplier.get()));
+        Path partInputPath = inputDirectoryPath.resolve(solutionPart.getInputFileName());
+        assumeTrue(Files.exists(partInputPath), () -> "Could not find '%s' for solution '%s'!".formatted(solutionPart.getInputFileName(), solution));
+        assumeTrue(Files.isRegularFile(partInputPath), () -> "The '%s' for solution '%s' is not a regular file!".formatted(solutionPart.getInputFileName(), solution));
 
         String input;
         try {
             input = Files.readString(partInputPath);
         } catch (IOException e) {
-            abort("Failed to read input from '%s' for solution '%s': %s".formatted(partInputPath, this.solutionSupplier.get(), e));
+            abort("Failed to read input from '%s' for solution '%s': %s".formatted(partInputPath, solution, e));
             return;
         }
 
-        long result = switch (this.solutionPart) {
-            case FIRST -> this.solutionSupplier.get().runPart1(input);
-            case SECOND -> this.solutionSupplier.get().runPart2(input);
+        long result = switch (solutionPart) {
+            case FIRST -> solution.runPart1(input);
+            case SECOND -> solution.runPart2(input);
         };
 
-        IO.println("Result for provided input for part %s of solution '%s' is: %d".formatted(this.solutionPart.getNumberString(), this.solutionSupplier.get(), result));
+        IO.println("Result for provided input for part %s of solution '%s' is: %d".formatted(solutionPart.getNumberString(), solution, result));
     }
 
     private static String getInputDirectoryForSolution(Solution solution) {

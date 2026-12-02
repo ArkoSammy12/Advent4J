@@ -32,12 +32,16 @@ public class Day01Test {
 
     @Test
     public void testPart1() {
-        new SolutionTester(Day01::new, SolutionPart.FIRST, SAMPLE, 186276).run();
+        SolutionTester tester = new SolutionTester(Day01::new);
+        tester.runPart1(SAMPLE, 186276);
+        tester.runInput(SolutionPart.FIRST);
     }
 
     @Test
     public void testPart2() {
-        new SolutionTester(Day01::new, SolutionPart.SECOND, SAMPLE, 193050).run();
+        SolutionTester tester = new SolutionTester(Day01::new);
+        tester.runPart2(SAMPLE, 193050);
+        tester.runInput(SolutionPart.SECOND);
     }
 
 }
