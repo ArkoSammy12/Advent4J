@@ -58,7 +58,7 @@ public final class Day02 implements Solution {
                 break;
             }
             for (int offset = 0; offset < 6; offset++) {
-                int destination = Math.toIntExact((((current - offset) % 6) + 6) % 6);
+                int destination = Math.floorMod(current - offset, 6);
                 if (counts[destination] > 0) {
                     counts[destination]--;
                     current = destination;
