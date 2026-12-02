@@ -7,6 +7,7 @@ import java.util.Optional;
 import java.util.function.Supplier;
 
 import io.github.arkosammy12.advent4j.year2026.day1.Day01;
+import io.github.arkosammy12.advent4j.year2026.day2.Day02;
 
 public final class SolutionRegistry {
 
@@ -14,7 +15,8 @@ public final class SolutionRegistry {
 
     public SolutionRegistry() {
         List<Supplier<Solution>> solutionList = List.of(
-            Day01::new
+            Day01::new,
+            Day02::new
         );
 
         this.solutionMap = new HashMap<>();
